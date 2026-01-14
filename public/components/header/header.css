@@ -1,0 +1,50 @@
+/* Container for top-right positioning */
+.header-container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Space between button and icon */
+    z-index: 1000;
+}
+
+/* Upload Button Style */
+.upload-btn {
+    background-color: #e50914; /* Red branding */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.upload-btn:hover {
+    background-color: #f40612;
+}
+
+/* Profile Icon Circle */
+.profile-icon {
+    width: 40px;
+    height: 40px;
+    background-color: #333;
+    border-radius: 50%; /* Makes it a circle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border 0.2s;
+}
+
+.profile-icon:hover {
+    border: 2px solid #e50914;
+}
+
+.icon-text {
+    font-size: 20px;
+}

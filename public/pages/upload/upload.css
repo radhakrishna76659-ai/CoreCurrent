@@ -1,0 +1,41 @@
+/* 1. RESET EVERYTHING */
+body {
+    background-color: #121212;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0 !important;   /* Kill the grey margin */
+    padding: 0 !important;
+    padding-top: 80px !important; /* Make space for Top Bar */
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* 2. CENTER THE BOX */
+.upload-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at bottom, #1a1a1a 0%, #000 100%);
+}
+
+/* 3. CARD STYLES */
+.auth-box, .upload-box {
+    background: #1f1f1f;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    width: 400px;
+    border: 1px solid #333;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* BUTTONS & INPUTS */
+h2 { margin-top: 0; color: #e50914; }
+p { color: #888; margin-bottom: 20px; }
+input { width: 100%; padding: 12px; background: #333; border: 1px solid #444; color: white; margin-bottom: 20px; }
+button { background: #e50914; color: white; border: none; padding: 12px; width: 100%; font-weight: bold; cursor: pointer; }
+button:hover { background: #ff0f1f; }
+#error-msg { color: red; }

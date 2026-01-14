@@ -1,0 +1,24 @@
+body {
+    background-color: #121212;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0; /* NO LEFT MARGIN */
+    padding-top: 80px; /* Push content down so Top Bar doesn't cover it */
+    overflow: hidden;
+}
+
+/* Full Width Content */
+.landing-content {
+    width: 100%; /* Full screen width */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+}
+
+.center-stage { text-align: center; }
+.slogan { font-size: 4rem; letter-spacing: 4px; text-transform: uppercase; text-shadow: 0 0 20px rgba(229, 9, 20, 0.3); }
+.sub-slogan { color: #888; margin-bottom: 40px; }
+.enter-btn { background: transparent; border: 2px solid #e50914; color: #e50914; padding: 15px 50px; font-size: 1.2rem; cursor: pointer; }
+.enter-btn:hover { background: #e50914; color: white; }

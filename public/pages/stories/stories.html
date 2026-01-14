@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CoreCurrent | The Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 2 BILLION DOLLAR VARIABLES --- */
+        :root {
+            --bg-dark: #02040a;
+            --glass-card: rgba(15, 20, 30, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --neon-blue: #2997FF;
+            --text-gray: #98A2B3;
+            --text-reading: #e0e6ed; /* Slightly off-white for reading comfort */
+        }
+
+        /* --- GLOBAL RESET --- */
+        body {
+            margin: 0;
+            background-color: var(--bg-dark);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        /* --- ATMOSPHERE --- */
+        .universe-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+            background: radial-gradient(circle at 50% -20%, #0f1c3f 0%, #000000 80%);
+        }
+        
+        .glow {
+            position: absolute; border-radius: 50%; filter: blur(150px); opacity: 0.3;
+        }
+        .g1 { top: 10%; left: -10%; width: 800px; height: 800px; background: #0044ff; }
+        .g2 { bottom: 10%; right: -5%; width: 600px; height: 600px; background: #7000FF; }
+
+        /* --- NAVBAR (Consistent) --- */
+        .glass-nav {
+            position: fixed; top: 30px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1200px; height: 70px;
+            background: rgba(15, 15, 20, 0.6);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 100px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 40px; box-sizing: border-box;
+            z-index: 1000;
+        }
+        .nav-brand { 
+            font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 24px; 
+            background: linear-gradient(180deg, #FFFFFF 0%, #A1C4FD 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+        .nav-center { display: flex; gap: 40px; }
+        /* Active state for Stories */
+        .nav-link { color: var(--text-gray); text-decoration: none; font-weight: 500; font-size: 14px; transition: 0.3s; }
+        .nav-link.active { color: white; text-shadow: 0 0 15px rgba(255,255,255,0.4); }
+        .nav-link:hover { color: white; }
+
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+        .profile-btn {
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.1); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* --- READING CONTAINER --- */
+        .story-wrapper {
+            max-width: 800px; margin: 160px auto 100px auto;
+            padding: 0 20px;
+        }
+
+        .story-card {
+            background: var(--glass-card);
+            backdrop-filter: blur(40px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 80px 60px;
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.7);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Top Accent Line */
+        .story-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, #2997FF, #7000FF);
+        }
+
+        /* --- TYPOGRAPHY --- */
+        .meta-tag {
+            font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+            color: var(--neon-blue); font-weight: 700; margin-bottom: 20px; display: block;
+        }
+
+        h1.story-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem; line-height: 1.1; margin: 0 0 40px 0;
+            background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .story-content {
+            font-family: 'Merriweather', serif;
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: var(--text-reading);
+        }
+
+        /* Beautiful Paragraphs */
+        .story-content p { margin-bottom: 30px; }
+
+        /* Drop Cap */
+        .story-content p:first-of-type::first-letter {
+            float: left; font-size: 4.5rem; line-height: 0.8;
+            font-weight: 700; color: white; margin-right: 15px; margin-top: 5px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Blockquote */
+        blockquote {
+            border-left: 3px solid var(--neon-blue);
+            margin: 40px 0; padding: 10px 30px;
+            font-style: italic; color: white; font-size: 1.4rem;
+            background: rgba(41, 151, 255, 0.05);
+        }
+
+        .divider {
+            width: 100px; height: 1px; background: rgba(255,255,255,0.2);
+            margin: 60px auto;
+        }
+
+        /* --- READING PROGRESS BAR --- */
+        #progress-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 4px;
+            z-index: 2000; background: transparent;
+        }
+        #progress-bar {
+            height: 4px; background: #2997FF; width: 0%;
+            box-shadow: 0 0 10px #2997FF;
+        }
+
+        @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <div class="universe-bg">
+        <div class="glow g1"></div>
+        <div class="glow g2"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="nav-brand" onclick="window.location.href='../../pages/home/index.html'">CoreCurrent</div>
+        <div class="nav-center">
+            <a href="#" class="nav-link active">Stories</a>
+            <a href="../../pages/about/about.html" class="nav-link">About</a>
+        </div>
+        <div class="nav-actions">
+            <button onclick="window.location.href='../../pages/upload/upload.html'" style="background:transparent; border:none; color:var(--text-gray); font-weight:500; cursor:pointer; font-size:14px; margin-right:10px;">Upload</button>
+            <div class="profile-btn" onclick="window.location.href='../../pages/profile/profile.html'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+        </div>
+    </nav>
+
+    <div class="story-wrapper">
+        <article class="story-card">
+            
+            <span class="meta-tag">Psychology • 8 Min Read</span>
+            <h1 class="story-title">The Architect of the Empty Room</h1>
+
+            <div class="story-content">
+                <p>Imagine, for a moment, that your mind is a house. Most people live in a house they never built. They wake up one day and find themselves in rooms constructed by their parents, painted by their teachers, and furnished by society. They wander through hallways of anxiety and sit in chairs of doubt, believing that this architecture is permanent. They say, "This is just how I am," or "This is just how the world is."</p>
+
+                <p>But the psychological truth—the secret that separates the reactive from the resilient—is that you are not the tenant of your mind. You are the Architect.</p>
+
+                <p>There is a concept in Stoic philosophy and modern Cognitive Behavioral Therapy called the "gap." Between every stimulus (what happens to you) and your response (what you do), there is a gap. In that gap lies your power. Most people's gap is milliseconds wide; they react instantly. Someone cuts them off in traffic, they get angry. A project fails, they feel worthless.</p>
+
+                <blockquote>"Between stimulus and response there is a space. In that space is our power to choose our response. In our response lies our growth and our freedom." — Viktor Frankl</blockquote>
+
+                <p>The first step to rebuilding your house is to widen that gap. You must learn to sit in the empty room. When chaos arrives, do not immediately furnish it with panic. When silence arrives, do not immediately fill it with noise. Sit in the emptiness. Observe it.</p>
+                
+                <p>Consider the story of the Empty Boat. A man is rowing his boat upstream on a foggy morning. Suddenly, he sees another boat coming straight at him. He shouts, "Watch out! Move!" But the boat continues. It crashes into him. He flies into a rage, cursing the other rower for their incompetence. But as he looks closer, he realizes the boat is empty. It was just drifting with the current.</p>
+
+                <p>In an instant, his anger vanishes. You cannot be angry at an empty boat. You simply steer around it.</p>
+
+                <p>Here is the life-altering realization: <strong>Everyone is an empty boat.</strong></p>
+
+                <p>The person who insulted you is driven by the currents of their own trauma. The failure that blocked your path is just a piece of driftwood in the river of life. When you realize that the universe is not targeting you, but simply unfolding, you stop taking damage. You stop building rooms of resentment.</p>
+
+                <div class="divider"></div>
+
+                <p>So, how do you rebuild? You start with the foundation: Your Narrative.</p>
+
+                <p>Humans are storytelling machines. We don't experience reality directly; we experience the story we tell ourselves about reality. If your story is "I am always unlucky," your mind will subconsciously scan the environment for evidence of bad luck to prove you right. This is called Confirmation Bias.</p>
+
+                <p>To change your life, you must audit your internal monologue. When you face a setback, do you tell a story of victimization ("Why me?") or a story of training ("What is this teaching me?"). The event is the same. The chemical reaction in your brain is entirely different.</p>
+
+                <p>Finally, remember that a beautiful house requires maintenance. You cannot declutter your mind once and expect it to stay clean. The world will throw dust and debris through your windows every day. Meditation, silence, and deep work are not luxuries; they are the janitorial staff of the psyche.</p>
+
+                <p>You have the blueprints. You have the hammer. Stop living in the drafty, broken house of your past. Tear down the walls of "I can't." Smash the windows of "What will they think?"</p>
+
+                <p>Build a cathedral inside yourself—a place of such strength and tranquility that no matter what storms rage outside, inside, there is peace.</p>
+            </div>
+
+        </article>
+    </div>
+
+    <script>
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+    </script>
+
+</body>
+</html>

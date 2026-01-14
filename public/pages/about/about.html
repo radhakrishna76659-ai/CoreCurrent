@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CoreCurrent | Our Vision</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@700;900&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 2 BILLION DOLLAR VARIABLES --- */
+        :root {
+            --bg-dark: #02040a;
+            --glass-card: rgba(15, 20, 30, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --neon-blue: #2997FF;
+            --neon-purple: #7000FF;
+            --text-gray: #98A2B3;
+        }
+
+        /* --- GLOBAL RESET --- */
+        body {
+            margin: 0;
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- PARALLAX BACKGROUND --- */
+        .universe-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+            background: radial-gradient(circle at 50% 0%, #0f1c3f 0%, #000000 80%);
+        }
+        
+        .nebula {
+            position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.4;
+            animation: drift 20s infinite alternate ease-in-out;
+        }
+        .n1 { top: -10%; left: -10%; width: 800px; height: 800px; background: #0044ff; }
+        .n2 { bottom: 10%; right: -5%; width: 600px; height: 600px; background: #7000FF; animation-delay: -5s; }
+        
+        /* Stars */
+        .stars {
+            background-image: radial-gradient(white 1px, transparent 1px);
+            background-size: 50px 50px;
+            width: 100%; height: 100%; position: absolute; opacity: 0.1;
+        }
+
+        /* --- NAVBAR --- */
+        .glass-nav {
+            position: fixed; top: 30px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1200px; height: 70px;
+            background: rgba(15, 15, 20, 0.6);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 100px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 40px; box-sizing: border-box;
+            z-index: 1000;
+        }
+        .nav-brand { 
+            font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 24px; 
+            background: linear-gradient(180deg, #FFFFFF 0%, #A1C4FD 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+        .nav-center { display: flex; gap: 40px; }
+        .nav-link { color: var(--text-gray); text-decoration: none; font-weight: 500; font-size: 14px; transition: 0.3s; }
+        .nav-link:hover { color: white; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+
+        /* --- SCROLL CONTAINER --- */
+        .content-wrapper {
+            max-width: 1000px; margin: 0 auto;
+            padding-top: 180px; padding-bottom: 100px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero { text-align: center; margin-bottom: 150px; position: relative; }
+        
+        h1.big-title {
+            font-size: 5rem; font-weight: 800; letter-spacing: -2px; line-height: 1; margin: 0;
+            background: linear-gradient(to bottom, #fff 20%, #666 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            opacity: 0; animation: fadeUp 1s ease-out forwards;
+        }
+
+        p.hero-desc {
+            font-size: 1.5rem; color: var(--text-gray); margin-top: 20px; font-weight: 300;
+            opacity: 0; animation: fadeUp 1s ease-out forwards 0.3s;
+        }
+
+        /* --- GLASS GRID --- */
+        .grid-section {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+            margin-bottom: 150px;
+        }
+
+        .feature-card {
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px; padding: 40px 30px;
+            backdrop-filter: blur(20px);
+            transition: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            opacity: 0; transform: translateY(30px); /* Hidden for scroll anim */
+        }
+        
+        .feature-card.visible { opacity: 1; transform: translateY(0); } /* Animation Class */
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .icon-box {
+            width: 60px; height: 60px; border-radius: 16px;
+            background: rgba(255,255,255,0.05);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 24px; margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .feature-card h3 { margin: 0 0 10px 0; font-size: 20px; font-weight: 600; }
+        .feature-card p { color: var(--text-gray); font-size: 14px; line-height: 1.6; margin: 0; }
+
+        /* --- FOUNDER SECTION --- */
+        .founder-section {
+            display: flex; align-items: center; gap: 60px;
+            background: linear-gradient(90deg, rgba(20,25,35,0.8), rgba(0,0,0,0));
+            border: 1px solid var(--glass-border);
+            border-left: 4px solid var(--neon-blue);
+            border-radius: 30px; padding: 60px;
+            opacity: 0; transform: translateX(-50px); transition: 1s;
+        }
+        .founder-section.visible { opacity: 1; transform: translateX(0); }
+
+        .founder-text h2 { font-size: 3rem; margin: 0 0 20px 0; font-family: 'Outfit', sans-serif; }
+        .founder-text p { font-size: 1.1rem; color: #ccc; line-height: 1.7; margin-bottom: 30px; }
+        
+        .signature {
+            font-family: 'Mrs Saint Delafield', cursive;
+            font-size: 3rem; color: var(--neon-blue);
+            opacity: 0.8;
+        }
+
+        /* 3D CUBE ANIMATION (Abstract Tech) */
+        .cube-scene { width: 200px; height: 200px; perspective: 600px; }
+        .cube {
+            width: 100%; height: 100%; position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 10s infinite linear;
+        }
+        .face {
+            position: absolute; width: 100px; height: 100px;
+            background: rgba(41, 151, 255, 0.1);
+            border: 1px solid rgba(41, 151, 255, 0.5);
+            left: 50px; top: 50px;
+        }
+        .f1 { transform: rotateY(0deg) translateZ(50px); }
+        .f2 { transform: rotateY(90deg) translateZ(50px); }
+        .f3 { transform: rotateY(180deg) translateZ(50px); }
+        .f4 { transform: rotateY(-90deg) translateZ(50px); }
+        .f5 { transform: rotateX(90deg) translateZ(50px); }
+        .f6 { transform: rotateX(-90deg) translateZ(50px); }
+
+        /* --- ANIMATIONS --- */
+        @keyframes drift { 0% { transform: translate(0,0); } 100% { transform: translate(50px, 50px); } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes rotateCube { from { transform: rotateX(0) rotateY(0); } to { transform: rotateX(360deg) rotateY(360deg); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="universe-bg">
+        <div class="stars"></div>
+        <div class="nebula n1"></div>
+        <div class="nebula n2"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="nav-brand" onclick="window.location.href='../../pages/home/index.html'">CoreCurrent</div>
+        <div class="nav-center">
+            <a href="../../pages/stories/stories.html" class="nav-link">Stories</a>
+            <a href="#" class="nav-link" style="color:white;">About</a>
+        </div>
+        <button onclick="window.location.href='../../pages/upload/upload.html'" style="background:white; color:black; padding:10px 25px; border-radius:50px; border:none; font-weight:600; cursor:pointer;">Launch App</button>
+    </nav>
+
+    <div class="content-wrapper">
+        
+        <section class="hero">
+            <h1 class="big-title">Built for the <br>Impossible.</h1>
+            <p class="hero-desc">We are rewriting the rules of digital transmission.</p>
+        </section>
+
+        <section class="grid-section">
+            <div class="feature-card scroll-trigger">
+                <div class="icon-box">⚡</div>
+                <h3>Zero Latency</h3>
+                <p>Our proprietary compression algorithm delivers 4K streams with less than 20ms delay globally.</p>
+            </div>
+            <div class="feature-card scroll-trigger" style="transition-delay: 0.1s;">
+                <div class="icon-box">🛡️</div>
+                <h3>Ironclad Security</h3>
+                <p>Every packet is encrypted with military-grade AES-256 protocols. Your data is invisible to threats.</p>
+            </div>
+            <div class="feature-card scroll-trigger" style="transition-delay: 0.2s;">
+                <div class="icon-box">♾️</div>
+                <h3>Infinite Scale</h3>
+                <p>Designed to handle millions of concurrent connections without a single dropped frame.</p>
+            </div>
+        </section>
+
+        <section class="founder-section scroll-trigger">
+            <div class="founder-text">
+                <h2>The Architect's Vision</h2>
+                <p>
+                    "I built CoreCurrent not just to stream video, but to eliminate the barriers between creator and audience. 
+                    We are building the infrastructure for the next decade of the internet. Fast, fluid, and fearless."
+                </p>
+                <div class="signature">Jitendra Jangid</div>
+                <div style="font-size:12px; color:#888; letter-spacing:1px; margin-top:5px;">FOUNDER & CEO</div>
+            </div>
+            
+            <div class="cube-scene">
+                <div class="cube">
+                    <div class="face f1"></div><div class="face f2"></div><div class="face f3"></div>
+                    <div class="face f4"></div><div class="face f5"></div><div class="face f6"></div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-trigger').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
